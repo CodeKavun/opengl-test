@@ -1,0 +1,10 @@
+{
+    "files.associations": {
+        "*.anim": "json",
+        "*.wui": "json",
+        "*.wcs": "json",
+        "*.wgm": "json",
+        "fstream": "cpp",
+        "xlocmes": "cpp"
+    }
+}
