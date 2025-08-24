@@ -114,6 +114,7 @@ app/App.exe: app/CMakeFiles/App.dir/utils.cpp.obj
 app/App.exe: app/CMakeFiles/App.dir/build.make
 app/App.exe: external/glfw/src/libglfw3.a
 app/App.exe: libglad.a
+app/App.exe: external/glm/glm/libglm.a
 app/App.exe: app/CMakeFiles/App.dir/linkLibs.rsp
 app/App.exe: app/CMakeFiles/App.dir/objects1.rsp
 app/App.exe: app/CMakeFiles/App.dir/link.txt
