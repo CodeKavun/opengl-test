@@ -213,6 +213,19 @@ update_mappings/fast:
 .PHONY : update_mappings/fast
 
 #=============================================================================
+# Target rules for targets named glm
+
+# Build rule for target.
+glm: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles\Makefile2 glm
+.PHONY : glm
+
+# fast build rule for target.
+glm/fast:
+	$(MAKE) $(MAKESILENT) -f external\glm\glm\CMakeFiles\glm.dir\build.make external/glm/glm/CMakeFiles/glm.dir/build
+.PHONY : glm/fast
+
+#=============================================================================
 # Target rules for targets named App
 
 # Build rule for target.
@@ -266,6 +279,7 @@ help:
 	@echo ... App
 	@echo ... glad
 	@echo ... glfw
+	@echo ... glm
 	@echo ... external/glad/src/gl.obj
 	@echo ... external/glad/src/gl.i
 	@echo ... external/glad/src/gl.s

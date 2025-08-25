@@ -5,6 +5,8 @@
 		"D:/C++/OpenGL_Test/build/external/glfw/cmake_install.cmake",
 		"D:/C++/OpenGL_Test/build/external/glfw/src/cmake_install.cmake",
 		"D:/C++/OpenGL_Test/build/external/glfw/docs/cmake_install.cmake",
+		"D:/C++/OpenGL_Test/build/external/glm/cmake_install.cmake",
+		"D:/C++/OpenGL_Test/build/external/glm/glm/cmake_install.cmake",
 		"D:/C++/OpenGL_Test/build/app/cmake_install.cmake"
 	],
 	"Parallel" : false

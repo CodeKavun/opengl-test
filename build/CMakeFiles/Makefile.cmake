@@ -64,6 +64,8 @@ set(CMAKE_MAKEFILE_DEPENDS
   "D:/C++/OpenGL_Test/external/glfw/CMakeLists.txt"
   "D:/C++/OpenGL_Test/external/glfw/docs/CMakeLists.txt"
   "D:/C++/OpenGL_Test/external/glfw/src/CMakeLists.txt"
+  "D:/C++/OpenGL_Test/external/glm/CMakeLists.txt"
+  "D:/C++/OpenGL_Test/external/glm/glm/CMakeLists.txt"
   )
 
 # The corresponding makefile is:
@@ -82,6 +84,8 @@ set(CMAKE_MAKEFILE_PRODUCTS
   "external/glfw/src/glfw3.pc"
   "external/glfw/src/CMakeFiles/CMakeDirectoryInformation.cmake"
   "external/glfw/docs/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "external/glm/CMakeFiles/CMakeDirectoryInformation.cmake"
+  "external/glm/glm/CMakeFiles/CMakeDirectoryInformation.cmake"
   "app/CMakeFiles/CMakeDirectoryInformation.cmake"
   )
 
@@ -91,5 +95,6 @@ set(CMAKE_DEPEND_INFO_FILES
   "external/glfw/CMakeFiles/uninstall.dir/DependInfo.cmake"
   "external/glfw/src/CMakeFiles/glfw.dir/DependInfo.cmake"
   "external/glfw/src/CMakeFiles/update_mappings.dir/DependInfo.cmake"
+  "external/glm/glm/CMakeFiles/glm.dir/DependInfo.cmake"
   "app/CMakeFiles/App.dir/DependInfo.cmake"
   )

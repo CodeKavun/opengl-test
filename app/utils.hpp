@@ -9,6 +9,8 @@ private:
 public:
     Shader(const char* vertexPath, const char* fragmentPath);
 
+    inline unsigned int& getId() { return id; }
+
     void use();
     void clean();
 };
@@ -25,5 +27,16 @@ public:
 
     inline unsigned int& getId() { return id; }
 
+    inline unsigned int getWidth() const { return width; }
+    inline unsigned int getHeight() const { return height; }
+
     void clean();
+};
+
+class Camera
+{
+private:
+    /* data */
+public:
+    Camera(/* args */) {}
 };

@@ -132,6 +132,12 @@
   "output": "external/glfw/src/CMakeFiles/glfw.dir/wgl_context.c.obj"
 },
 {
+  "directory": "D:/C++/OpenGL_Test/build/external/glm/glm",
+  "command": "c:\\MinGW\\w64devkit\\bin\\g++.exe  @CMakeFiles/glm.dir/includes_CXX.rsp -g -std=c++23 -o CMakeFiles\\glm.dir\\detail\\glm.cpp.obj -c D:\\C++\\OpenGL_Test\\external\\glm\\glm\\detail\\glm.cpp",
+  "file": "D:/C++/OpenGL_Test/external/glm/glm/detail/glm.cpp",
+  "output": "external/glm/glm/CMakeFiles/glm.dir/detail/glm.cpp.obj"
+},
+{
   "directory": "D:/C++/OpenGL_Test/build/app",
   "command": "c:\\MinGW\\w64devkit\\bin\\g++.exe  @CMakeFiles/App.dir/includes_CXX.rsp -g -std=gnu++23 -o CMakeFiles\\App.dir\\main.cpp.obj -c D:\\C++\\OpenGL_Test\\app\\main.cpp",
   "file": "D:/C++/OpenGL_Test/app/main.cpp",

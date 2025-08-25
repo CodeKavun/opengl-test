@@ -8,6 +8,8 @@ add_subdirectory(external/glfw)
 add_library(glad STATIC external/glad/src/gl.c)
 target_include_directories(glad PUBLIC external/glad/include)
 
+add_subdirectory(external/glm)
+
 add_subdirectory(app)
 
 file(COPY assets/ DESTINATION ${CMAKE_BINARY_DIR}/app/assets)

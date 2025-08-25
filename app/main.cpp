@@ -2,19 +2,37 @@
 #include <GLFW/glfw3.h>
 #include <iostream>
 #include "utils.hpp"
+#include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
+#include <glm/gtc/type_ptr.hpp>
 
 #define SCREEN_WIDTH 1280
 #define SCREEN_HEIGHT 720
+
+#define FOV 60.f
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height);
 
 // For triangle
 float vertices[] = {
-    // Rectangle        // Tex Coords
-    .5f, .5f, 0.f,      1.f, 1.f,
-    .5f, -.5f, 0.f,     1.f, 0.f,
-    -.5f, -.5f, 0.f,    0.f, 0.f,
-    -.5f, .5f, 0.f,     0.f, 1.f,
+    // positions    // texture coords
+    0.f, 0.f, 0.f,  0.f, 1.f,
+    1.f, 0.f, 0.f,  1.f, 1.f,
+    1.f, 1.f, 0.f,  1.f, 0.f,
+    0.f, 1.f, 0.f,  0.f, 0.f
+};
+
+glm::vec3 cubePositions[] = {
+    glm::vec3( 0.0f,  0.0f,  0.0f), 
+    glm::vec3( 20.f,  50.f, 0.f), 
+    glm::vec3(150.f, 220.f, 0.f),  
+    glm::vec3(380.f, 200.f, 0.f),  
+    glm::vec3( 240.f, 40.f, 0.f),  
+    glm::vec3(1100.f,  30.f, -900.f),  
+    glm::vec3( 1150.f, 50.f, -200.f),  
+    glm::vec3( 1000.f,  200.f, 0.f), 
+    glm::vec3( 150.f,  200.f, 0.f), 
+    glm::vec3(130.f,  160.f, 0.f)  
 };
 
 unsigned int indices[] = {
@@ -44,6 +62,8 @@ int main() {
         std::cerr << "Failed to init GLAD!" << std::endl;
         return -2;
     }
+
+    glEnable(GL_DEPTH_TEST);
 
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
@@ -86,6 +106,16 @@ int main() {
 
     // Texture
     Texture texture("assets/textures/container.jpg");
+
+    // Get transform matrix location from shader
+    unsigned int modelLoc = glGetUniformLocation(defaultShader.getId(), "model");
+    // unsigned int viewLoc = glGetUniformLocation(defaultShader.getId(), "view");
+    unsigned int projectionLoc = glGetUniformLocation(defaultShader.getId(), "projection");
+
+    unsigned int originLoc = glGetUniformLocation(defaultShader.getId(), "origin");
+    unsigned int sourceMinUVLoc = glGetUniformLocation(defaultShader.getId(), "sourceMinUV");
+    unsigned int sourceMaxUVLoc = glGetUniformLocation(defaultShader.getId(), "sourceMaxUV");
+    unsigned int sourceSizeLoc = glGetUniformLocation(defaultShader.getId(), "sourceSize");
     
     while (!glfwWindowShouldClose(window)) {
         // Input
@@ -93,15 +123,55 @@ int main() {
             glfwSetWindowShouldClose(window, true);
         }
         
-        // Rendering
-        glClearColor(.2f, .3f, .3f, 1.f);
-        glClear(GL_COLOR_BUFFER_BIT);
+        // <------ Rendering ------>
 
+        glClearColor(.2f, .3f, .3f, 1.f);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+        
+        int screenWidth, screenHeight;
+        glfwGetWindowSize(window, &screenWidth, &screenHeight);
+
+        
         // Draw Texture
-        glBindTexture(GL_TEXTURE_2D, texture.getId());
+        // glBindTexture(GL_TEXTURE_2D, texture.getId());
         defaultShader.use();
+        // Some GLM stuff
+        glm::mat4 projection;
+        projection = glm::ortho(0.f, (float)screenWidth, (float)screenHeight, 0.f, 1000.f, -1000.f);
+        projection = glm::scale(projection, glm::vec3{ 1.f, 1.f, 1.f });
+        glUniformMatrix4fv(projectionLoc, 1, GL_FALSE, glm::value_ptr(projection));
+
         glBindVertexArray(VAO);
-        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+        for (int i = 0; i < 10; i++) {
+            glm::vec2 sourceSize = glm::vec2{ 100, 100 };
+
+            float u0 = 0 / (float)texture.getWidth();
+            float v0 = 1.f - sourceSize.y / (float)texture.getHeight();
+            float u1 = sourceSize.x / (float)texture.getWidth();
+            float v1 = 1.f - 0 / (float)texture.getHeight();
+            glm::vec2 uv0 = glm::vec2{ u0, v0 };
+            glm::vec2 uv1 = glm::vec2{ u1, v1 };
+
+            glm::vec2 origin = glm::vec2{ 0.f, 0.f };
+
+            float scale = 1.f;
+
+            glm::mat4 model(1.f);
+            model = glm::translate(model, cubePositions[i]);
+            model = glm::scale(model, glm::vec3{ scale, scale, 1.f });
+            // model = glm::rotate(model, (float)glfwGetTime(), glm::vec3{ 1.0f, 0.3f, 0.5f });
+
+            glUniform2fv(sourceMinUVLoc, 1, glm::value_ptr(uv0));
+            glUniform2fv(sourceMaxUVLoc, 1, glm::value_ptr(uv1));
+            glUniform2fv(sourceSizeLoc, 1, glm::value_ptr(sourceSize));
+            glUniform2fv(originLoc, 1, glm::value_ptr(origin));
+            glUniformMatrix4fv(modelLoc, 1, GL_FALSE, glm::value_ptr(model));
+
+            glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_INT, 0);
+            // glDrawArrays(GL_TRIANGLES, 0, 6);
+        }
+
+        // <----------------------->
         
         // Call events and swap buffers
         glfwPollEvents();
